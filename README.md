@@ -4,6 +4,15 @@ A respectful stretch break reminder for people who forget to stand up. Lives in 
 
 Built with Electron, React and Vite.
 
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Full screen break overlay with countdown ring and stretch routine" width="80%">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/setup.png" alt="Tray menu with work interval submenu" width="45%">
+  <img src="docs/screenshots/snooze.png" alt="Tray menu while snoozed" width="45%">
+</p>
+
 ## Why
 
 Working from home makes it easy to sit through three hours without noticing. Notifications are too easy to ignore, and hard blocks feel hostile. StretchBreak sits in the middle, a full screen overlay with enough friction to make stretching the path of least resistance, and an escape hatch that is always one key away.
