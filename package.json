@@ -30,6 +30,7 @@
       "out/**",
       "resources/**"
     ],
+    "afterSign": "build/afterSign.js",
     "mac": {
       "icon": "resources/icon.png",
       "target": "dmg",
