@@ -251,14 +251,17 @@ function updateTray() {
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: trayLabel(), enabled: false },
     { type: 'separator' },
-    { label: 'Take a break now', click: () => maybeTriggerBreak() },
+    {
+      label: 'Take a break now',
+      click: () => { if (state !== 'breakActive') openBreakOverlay() }
+    },
     {
       label: 'Do not disturb (in a meeting)',
       type: 'checkbox',
       checked: dndEnabled,
       click: (item) => { dndEnabled = item.checked; updateTray() }
     },
-    { label: 'Work interval', submenu: [30, 45, 48, 60, 90].map(intervalItem) },
+    { label: 'Work interval', submenu: [30, 45, 60, 90].map(intervalItem) },
     { type: 'separator' },
     { label: 'Quit StretchBreak', click: () => app.quit() }
   ]))
