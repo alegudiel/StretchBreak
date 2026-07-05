@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+
+# electron-builder artifacts
+release/
+*.dmg
+*.exe
+*.AppImage
+*.blockmap
+
+# Logs & env
+npm-debug.log*
+*.log
+.env
+.env.local
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
