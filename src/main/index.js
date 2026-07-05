@@ -279,13 +279,18 @@ app.whenReady().then(() => {
   // Menu-bar app: no dock icon on macOS
   if (process.platform === 'darwin') app.dock.hide()
 
-  // Dedicated silhouette-only asset for the menu bar: the app icon's
-  // background is opaque, so using it directly as a template image (which
-  // renders only the alpha channel) turns into a solid filled blob instead
-  // of the figure. trayIconTemplate.png/@2x.png carry a real transparent
-  // background so macOS can adapt it to light/dark menu bars.
-  const icon = nativeImage.createFromPath(join(__dirname, '../../resources/trayIconTemplate.png'))
-  icon.setTemplateImage(true)
+  // Dedicated silhouette-only assets for the tray: the app icon's background
+  // is opaque, so using it directly (or as a template image, which renders
+  // only the alpha channel) turns into a solid filled blob instead of the
+  // figure. On macOS the black silhouette adapts to light/dark menu bars via
+  // setTemplateImage; that API is a no-op on Windows/Linux, where a solid
+  // black icon would disappear on dark taskbars, so those use the color
+  // version instead.
+  const isMac = process.platform === 'darwin'
+  const icon = nativeImage.createFromPath(
+    join(__dirname, isMac ? '../../resources/trayIconTemplate.png' : '../../resources/trayIconColor.png')
+  )
+  if (isMac) icon.setTemplateImage(true)
   tray = new Tray(icon)
   updateTray()
 
