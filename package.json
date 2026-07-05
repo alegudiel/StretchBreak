@@ -31,13 +31,17 @@
       "resources/**"
     ],
     "mac": {
+      "icon": "resources/icon.png",
       "target": "dmg",
-      "category": "public.app-category.healthcare-fitness"
+      "category": "public.app-category.healthcare-fitness",
+      "identity": null
     },
     "win": {
+      "icon": "resources/icon.png",
       "target": "nsis"
     },
     "linux": {
+      "icon": "resources/icon.png",
       "target": "AppImage",
       "category": "Utility"
     }
